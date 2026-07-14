@@ -1,23 +1,49 @@
-import API from './axiosConfig'
+import API from "./axiosConfig";
 
-export const getPosts = () => {
+// --------------------
+// GET ALL POSTS
+// --------------------
+export const getPosts = async () => {
   try {
-    return API.get('/posts/')
-      .then((res) => res.data)
+    const res = await API.get("/posts/");
+    return res.data;
+  } catch (error) {
+    console.error("getPosts error:", error);
+    return [];
   }
-  catch (e) {
-    console.error(e)
-    return []
-  }
-}
+};
 
-export const getPost = (postSlug) => {
+// --------------------
+// GET SINGLE POST
+// --------------------
+export const getPost = async (postSlug) => {
+  console.log("SHIV: " + postSlug);
   try {
-    return API.get(`/posts/${postSlug}`)
-      .then((res) => res.data)
+    const res = await API.get(`/posts/${postSlug}`);
+    return res.data;
+  } catch (error) {
+    console.error("getPost error:", error);
+    return {};
   }
-  catch (e) {
-    console.error(e)
-    return {}
+};
+
+// --------------------
+// CREATE POST (FIXED)
+// --------------------
+export const createPost = async (post) => {
+  try {
+    const res = await API.post("/posts/", post);
+    console.log(res.data);
+    res.data.slug = res.data;
+    return res.data;
+  } catch (error) {
+    console.error("createPost error:", error);
+    throw {
+      response: {
+        data: error.response?.data || {
+          errors: ["Network error or server not reachable"],
+        },
+      },
+    };
   }
-}
+};
