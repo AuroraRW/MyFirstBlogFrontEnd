@@ -1,5 +1,6 @@
 import Head from 'next/head'
 
+import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { formatDate } from '@/lib/formatDate'
@@ -50,6 +51,9 @@ export default function PostsIndex({ posts }) {
         title="Writing on software design, company building, and the aerospace industry."
         intro="All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order."
       >
+        <div className="mb-16">
+          <Button href="/posts/new">Add New Blog Post</Button>
+        </div>
         <div className="md:border-l md:border-zinc-100 md:pl-6">
           <div className="flex max-w-3xl flex-col space-y-16">
             {posts.map((post) => (
