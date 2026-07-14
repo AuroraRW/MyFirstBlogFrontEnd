@@ -1,6 +1,8 @@
 import { ArticleLayout } from '@/components/ArticleLayout'
-import { getPost, getPosts } from "@/api/postsApi"
-import { postParameters } from "@/lib/postUtilities"
+import { Button } from '@/components/Button'
+import { Container } from '@/components/Container'
+import { getPost, getPosts } from '@/api/postsApi'
+import { postParameters } from '@/lib/postUtilities'
 
 export async function getStaticPaths() {
   const posts = await getPosts()
@@ -9,7 +11,7 @@ export async function getStaticPaths() {
 
   return {
     paths: postParams,
-    fallback: false,
+    fallback: 'blocking',
   }
 }
 
@@ -22,7 +24,6 @@ export async function getStaticProps(context) {
 }
 
 export default function Post({ post }) {
-
   const meta = {
     author: 'Spencer Sharp',
     date: post.createdDate,
@@ -31,8 +32,13 @@ export default function Post({ post }) {
   }
 
   return (
-    <ArticleLayout meta={meta}>
-      {post.body}
-    </ArticleLayout>
+    <>
+      <Container className="mt-8">
+        <div className="mx-auto max-w-2xl">
+          <Button href="/posts">Back to Blog Posts</Button>
+        </div>
+      </Container>
+      <ArticleLayout meta={meta}>{post.body}</ArticleLayout>
+    </>
   )
 }
