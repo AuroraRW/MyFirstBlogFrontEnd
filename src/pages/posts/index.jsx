@@ -1,19 +1,21 @@
-import Head from 'next/head'
+import Head from "next/head";
+import Link from "next/link";
 
-import { Card } from '@/components/Card'
-import { SimpleLayout } from '@/components/SimpleLayout'
-import { formatDate } from '@/lib/formatDate'
-import { getPosts, getPost } from "@/api/postsApi"
+import { Card } from "@/components/Card";
+import { SimpleLayout } from "@/components/SimpleLayout";
+import { formatDate } from "@/lib/formatDate";
+import { getPosts } from "@/api/postsApi";
 
 function Post({ post }) {
-  const date = new Date(post.createdDate)
+  const date = new Date(post.createdDate);
 
   return (
     <article className="md:grid md:grid-cols-4 md:items-baseline">
       <Card className="md:col-span-3">
-        <Card.Title href={`/posts/${post.slug}`}>
+        <Link href={`/posts/${post.slug}`}>
           {post.title}
-        </Card.Title>
+        </Link>
+
         <Card.Eyebrow
           as="time"
           dateTime={date}
@@ -22,9 +24,12 @@ function Post({ post }) {
         >
           {formatDate(date)}
         </Card.Eyebrow>
+
         <Card.Description>{post.body}</Card.Description>
+
         <Card.Cta>Read post</Card.Cta>
       </Card>
+
       <Card.Eyebrow
         as="time"
         dateTime={date}
@@ -33,7 +38,7 @@ function Post({ post }) {
         {formatDate(date)}
       </Card.Eyebrow>
     </article>
-  )
+  );
 }
 
 export default function PostsIndex({ posts }) {
@@ -46,26 +51,35 @@ export default function PostsIndex({ posts }) {
           content="All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order."
         />
       </Head>
+
       <SimpleLayout
         title="Writing on software design, company building, and the aerospace industry."
         intro="All of my long-form thoughts on programming, leadership, product design, and more, collected in chronological order."
       >
+        <div className="mb-8">
+          <Link href="/posts/new">
+            <button className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
+              Create New Post
+            </button>
+          </Link>
+        </div>
+
         <div className="md:border-l md:border-zinc-100 md:pl-6">
           <div className="flex max-w-3xl flex-col space-y-16">
             {posts.map((post) => (
-              <Post key={post.slug} post={post} />
+              <Post key={post.id} post={post} />
             ))}
           </div>
         </div>
       </SimpleLayout>
     </>
-  )
+  );
 }
 
 export async function getStaticProps() {
   return {
     props: {
-      posts: (await getPosts() || []),
+      posts: (await getPosts()) || [],
     },
-  }
+  };
 }

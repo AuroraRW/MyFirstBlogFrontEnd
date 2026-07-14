@@ -1,38 +1,27 @@
-import { ArticleLayout } from '@/components/ArticleLayout'
-import { getPost, getPosts } from "@/api/postsApi"
-import { postParameters } from "@/lib/postUtilities"
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import { getPost } from "@/api/postsApi";
 
-export async function getStaticPaths() {
-  const posts = await getPosts()
+export default function PostPage() {
+  const router = useRouter();
+  const { slug } = router.query;
 
-  const postParams = posts ? postParameters(posts) : []
+  const [post, setPost] = useState(null);
 
-  return {
-    paths: postParams,
-    fallback: false,
-  }
-}
+  useEffect(() => {
+    if (!slug) return;
 
-export async function getStaticProps(context) {
-  const currentPost = await getPost(context.params.slug)
+    getPost(slug).then((data) => {
+      setPost(data);
+    });
+  }, [slug]);
 
-  return {
-    props: { post: currentPost || {} },
-  }
-}
-
-export default function Post({ post }) {
-
-  const meta = {
-    author: 'Spencer Sharp',
-    date: post.createdDate,
-    title: post.title,
-    description: post.body,
-  }
+  if (!post) return <p>Loading...</p>;
 
   return (
-    <ArticleLayout meta={meta}>
-      {post.body}
-    </ArticleLayout>
-  )
+    <div style={{ maxWidth: "600px", margin: "40px auto" }}>
+      <h1>{post.title}</h1>
+      <p>{post.slug}</p>
+    </div>
+  );
 }
