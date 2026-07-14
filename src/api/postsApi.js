@@ -21,3 +21,15 @@ export const getPost = (postSlug) => {
     return {}
   }
 }
+
+export const createPost = async (postData) => {
+  try {
+    const response = await API.post('/posts/', postData)
+    return { success: true, data: response.data }
+  } catch (error) {
+    return {
+      success: false,
+      errors: error.response?.data?.errors || ['An unexpected error occurred'],
+    }
+  }
+}
