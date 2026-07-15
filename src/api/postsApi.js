@@ -21,3 +21,8 @@ export const getPost = (postSlug) => {
     return {}
   }
 }
+
+export const createPost = async (postData) => {
+  const res = await API.post('/posts/', postData);
+  return res.data;
+}
