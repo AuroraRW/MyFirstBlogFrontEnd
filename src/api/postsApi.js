@@ -21,3 +21,13 @@ export const getPost = (postSlug) => {
     return {}
   }
 }
+
+export const createPost = async (postData) => {
+  console.log("Sending:", postData);
+
+  const res = await API.post("/posts", postData);
+
+  console.log("Response:", res);
+
+  return res.data;
+}
