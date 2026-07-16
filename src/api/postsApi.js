@@ -20,4 +20,13 @@ export const getPost = (postSlug) => {
     console.error(e)
     return {}
   }
+  
+}
+export const createPost = (postData) => {
+  return API.post('/posts/', postData)
+    .then((res) => ({ success: true, data: res.data }))
+    .catch((error) => {
+      const errors = error.response?.data?.errors || ['Something went wrong']
+      return { success: false, errors }
+    })
 }
