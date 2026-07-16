@@ -21,3 +21,8 @@ export const getPost = (postSlug) => {
     return {}
   }
 }
+
+export const createPost = (post) => {
+    return API.post('/posts/', post)
+        .then((res) => res.data)
+}
