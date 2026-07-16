@@ -1,3 +1,4 @@
+import axios from 'axios'
 import API from './axiosConfig'
 
 export const getPosts = () => {
@@ -20,4 +21,10 @@ export const getPost = (postSlug) => {
     console.error(e)
     return {}
   }
+}
+
+export const createPost = (title, description) => {
+  return axios
+    .post(`${process.env.NEXT_PUBLIC_DOTNET_SERVER_URL}/posts`, { title, description })
+    .then((res) => res.data)
 }
