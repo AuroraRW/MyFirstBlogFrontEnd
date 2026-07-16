@@ -95,6 +95,7 @@ function MobileNavigation(props) {
                 <MobileNavItem href="/projects">Projects</MobileNavItem>
                 <MobileNavItem href="/speaking">Speaking</MobileNavItem>
                 <MobileNavItem href="/uses">Uses</MobileNavItem>
+                <MobileNavItem href="/postpage">Create Post</MobileNavItem>
                 <LoginLogoutLink />
               </ul>
             </nav>
@@ -137,6 +138,7 @@ function DesktopNavigation(props) {
         <NavItem href="/projects">Projects</NavItem>
         <NavItem href="/speaking">Speaking</NavItem>
         <NavItem href="/uses">Uses</NavItem>
+        <NavItem href="/postpage">Create Post</NavItem>
         <LoginLogoutLink />
       </ul>
     </nav>
