@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 
   return {
     paths: postParams,
-    fallback: false,
+    fallback: 'blocking',
   }
 }
 

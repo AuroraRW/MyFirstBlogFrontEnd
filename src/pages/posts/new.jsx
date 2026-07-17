@@ -3,7 +3,8 @@ import Head from 'next/head'
 import { useRouter } from 'next/router'
 import { Container } from '@/components/Container'
 import { Button } from '@/components/Button'
-import API from '@/api/axiosConfig'
+
+const BACKEND_URL = process.env.NEXT_PUBLIC_DOTNET_SERVER_URL || 'http://localhost:5000'
 
 export default function NewPost() {
   const router = useRouter()
@@ -16,15 +17,21 @@ export default function NewPost() {
     setErrors([])
 
     try {
-      const res = await API.post('/posts/', { title, description })
-      const slug = res.data.post.slug
-      router.push(`/posts/${slug}`)
-    } catch (err) {
-      if (err.response && err.response.data && err.response.data.errors) {
-        setErrors(err.response.data.errors)
+      const res = await fetch(`${BACKEND_URL}/posts/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, description }),
+      })
+
+      const data = await res.json()
+
+      if (res.ok) {
+        router.push(`/posts/${data.post.slug}`)
       } else {
-        setErrors(['Something went wrong. Please try again.'])
+        setErrors(data.errors || ['Something went wrong. Please try again.'])
       }
+    } catch (err) {
+      setErrors(['Something went wrong. Please try again.'])
     }
   }
 
